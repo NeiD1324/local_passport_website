@@ -5,7 +5,7 @@ Dự án này minh họa **xác thực dựa trên session** với MongoDB, bao 
 
 ---
 
-## 1️⃣ Tổng quan
+## 1️ Tổng quan
 - **Express + EJS**: Mô hình MVC, render view phía server cho các trang Đăng ký, Đăng nhập và Hồ sơ.
 - **Passport.js Local Strategy**: Xử lý xác thực với username/password.
 - **express-session**: Lưu thông tin session; session ID được lưu trong cookie `connect.sid`.
@@ -38,7 +38,7 @@ Thành phần chính:
 
 ---
 
-## 2️⃣ Yêu cầu
+## 2️ Yêu cầu
 - Node.js **v18+**
 - MongoDB chạy cục bộ (mặc định: `mongodb://127.0.0.1:27017/passportAuth`)
 
@@ -49,7 +49,7 @@ Dependencies (từ package.json):
 
 ---
 
-## 3️⃣ Cài đặt & Khởi chạy
+## 3️ Cài đặt & Khởi chạy
 Clone hoặc copy dự án và cài đặt dependencies:
 ```bash
 npm install
@@ -72,7 +72,7 @@ Server sẽ khởi động tại: **http://localhost:3000**
 
 ---
 
-## 4️⃣ Các bước kiểm thử
+## 4️ Các bước kiểm thử
 
 Ứng dụng được thiết kế chủ yếu cho **kiểm thử trên trình duyệt** sử dụng các form EJS.
 
@@ -119,7 +119,7 @@ Tại thời điểm này:
 
 ---
 
-## 5️⃣ Kiểm thử bằng Postman (tuỳ chọn)
+## 5️ Kiểm thử bằng Postman (tuỳ chọn)
 
 Mặc dù ứng dụng chủ yếu dành cho giao diện web, bạn cũng có thể kiểm thử API bằng Postman:
 
@@ -145,11 +145,11 @@ Mặc dù ứng dụng chủ yếu dành cho giao diện web, bạn cũng có th
   - Huỷ session và xoá cookie.
 <img width="1093" height="762" alt="image" src="https://github.com/user-attachments/assets/5307773d-ac3f-4068-8438-175c06cb9a61" />
 
-⚠️ Đảm bảo bật **Retain session cookies** trong cài đặt Postman để tự động đính kèm cookie trong các request tiếp theo.
+Đảm bảo bật **Retain session cookies** trong cài đặt Postman để tự động đính kèm cookie trong các request tiếp theo.
 
 ---
 
-## 6️⃣ Xử lý sự cố
+## 6️ Xử lý sự cố
 
 | Vấn đề | Nguyên nhân | Giải pháp |
 |-------|-------------|-----------|
@@ -160,13 +160,10 @@ Mặc dù ứng dụng chủ yếu dành cho giao diện web, bạn cũng có th
 
 ---
 
-## 7️⃣ Ghi chú bảo mật cho Production
+## 7️ Ghi chú bảo mật cho Production
 - Thay đổi session secret trong `app.js` (hiện là `"mysecret"`) thành chuỗi ngẫu nhiên, bảo mật.
 - Sử dụng HTTPS và thiết lập `cookie: { secure: true, sameSite: 'lax' }` cùng với `app.set('trust proxy', 1)` khi deploy sau proxy.
 - Lưu các thông tin nhạy cảm (DB URI, session secret) trong biến môi trường, nạp bằng dotenv.
 - Cân nhắc thêm rate limiting hoặc CSRF protection khi triển khai production.
 
 ---
-
-## 8️⃣ License
-ISC
